@@ -57,6 +57,12 @@
   .lang { background: var(--surface); color: var(--text); border: 1px solid var(--line);
     border-radius: 999px; padding: .45rem 1rem; font: 600 .95rem/1 var(--body); cursor: pointer; }
   .lang:hover { border-color: var(--teal); }
+  /* language picker: own chevron, next to the text on the end side (left in Hebrew, right otherwise) */
+  select.lang { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%239AA9A5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 12px; background-position: right .8rem center;
+    padding-inline: 1rem 2.1rem; text-align: start; }
+  [dir="rtl"] select.lang { background-position: left .8rem center; }
+  select.lang option { background: var(--surface); color: var(--text); }
 
   /* hero */
   .hero { padding-block: 3rem 5rem; }
@@ -817,7 +823,7 @@
   // language
   const root = document.documentElement;
   function setLang(l) {
-    root.lang = l; root.dir = l === 'he' ? 'rtl' : 'ltr'; picker.value = l;
+    root.lang = l; root.dir = l === 'he' ? 'rtl' : 'ltr'; picker.value = l; fitPicker();
     try { localStorage.setItem('lang', l); } catch (e) {}
     renderVersion();
   }
@@ -825,6 +831,14 @@
   const initial = saved || 'he';
   const picker = document.getElementById('lang');
   picker.addEventListener('change', () => setLang(picker.value));
+  // A <select> is as wide as its longest option; size it to the chosen one so the chevron sits by the text.
+  function fitPicker() {
+    const cs = getComputedStyle(picker), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = ctx.measureText(picker.options[picker.selectedIndex].text).width;
+    picker.style.width = Math.ceil(text + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2) + 'px';
+  }
+  if (document.fonts) document.fonts.ready.then(fitPicker);
 
   // remote: light up the code's digits once, in order
   const keys = [...document.querySelectorAll('.key')];
