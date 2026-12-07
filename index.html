@@ -42,7 +42,8 @@
   :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
 
   /* language switching */
-  html[lang="he"] [lang="en"], html[lang="en"] [lang="he"] { display: none !important; }
+  html:not([lang="he"]) [lang="he"], html:not([lang="en"]) [lang="en"],
+  html:not([lang="el"]) [lang="el"], html:not([lang="ru"]) [lang="ru"] { display: none !important; }
 
   .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 
@@ -513,7 +514,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#" aria-label="buffyTV"><img src="img/icon.png" alt=""><span>buffy<b>TV</b></span></a>
-    <button class="lang" id="lang" type="button"><span lang="he">English</span><span lang="en">עברית</span></button>
+    <select class="lang" id="lang" aria-label="Language / שפה"><option value="he">עברית</option><option value="en">English</option><option value="el">Ελληνικά</option><option value="ru">Русский</option></select>
   </div>
 </header>
 
@@ -523,33 +524,33 @@
     <div>
       <h1>
         <span lang="he">כל הערוצים שאתם אוהבים, בכל מסך.</span>
-        <span lang="en">All your channels, on every screen.</span>
+        <span lang="en">All your channels, on every screen.</span><span lang="el">Όλα τα κανάλια που αγαπάτε, σε κάθε οθόνη.</span><span lang="ru">Все ваши каналы на любом экране.</span>
       </h1>
       <ul class="screens">
-        <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span lang="he">טלוויזיה</span><span lang="en">TV</span></li>
-        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="13" height="6" rx="2"/><path d="M16 11h3v2h-3M6 12h.01"/></svg><span lang="he">סטרימר</span><span lang="en">Streamer</span></li>
-        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span lang="he">טלפון</span><span lang="en">Phone</span></li>
-        <li style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 17h2"/></svg><span lang="he">טאבלט</span><span lang="en">Tablet</span></li>
-        <li style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg><span lang="he">רכב</span><span lang="en">Car</span></li>
+        <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span lang="he">טלוויזיה</span><span lang="en">TV</span><span lang="el">Τηλεόραση</span><span lang="ru">Телевизор</span></li>
+        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="13" height="6" rx="2"/><path d="M16 11h3v2h-3M6 12h.01"/></svg><span lang="he">סטרימר</span><span lang="en">Streamer</span><span lang="el">Streamer</span><span lang="ru">Приставка</span></li>
+        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span lang="he">טלפון</span><span lang="en">Phone</span><span lang="el">Κινητό</span><span lang="ru">Телефон</span></li>
+        <li style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 17h2"/></svg><span lang="he">טאבלט</span><span lang="en">Tablet</span><span lang="el">Tablet</span><span lang="ru">Планшет</span></li>
+        <li style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg><span lang="he">רכב</span><span lang="en">Car</span><span lang="el">Αυτοκίνητο</span><span lang="ru">Автомобиль</span></li>
       </ul>
       <p class="lead">
         <span lang="he">ערוצי ישראל, טלוויזיה מכל העולם ותחנות רדיו בשידור חי. בחינם, בלי הרשמה, ונוח לשלט.</span>
-        <span lang="en">Israeli channels, TV from around the world and live radio. Free, no sign-up, built for the remote.</span>
+        <span lang="en">Israeli channels, TV from around the world and live radio. Free, no sign-up, built for the remote.</span><span lang="el">Ισραηλινά κανάλια, τηλεόραση από όλο τον κόσμο και ζωντανό ραδιόφωνο. Δωρεάν, χωρίς εγγραφή, φτιαγμένο για το τηλεχειριστήριο.</span><span lang="ru">Израильские каналы, ТВ со всего мира и радио в прямом эфире. Бесплатно, без регистрации, удобно с пульта.</span>
       </p>
       <div class="ctas">
         <a class="btn btn-primary" href="https://github.com/ShayTictuk/buffytv-releases/releases/latest/download/buffytv.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span lang="he">הורדה לאנדרואיד</span><span lang="en">Download for Android</span>
+          <span lang="he">הורדה לאנדרואיד</span><span lang="en">Download for Android</span><span lang="el">Λήψη για Android</span><span lang="ru">Скачать для Android</span>
         </a>
         <a class="btn btn-ghost" href="#install">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>
-          <span lang="he">התקנה בטלוויזיה או בסטרימר</span><span lang="en">Install on TV or streamer</span>
+          <span lang="he">התקנה בטלוויזיה או בסטרימר</span><span lang="en">Install on TV or streamer</span><span lang="el">Εγκατάσταση σε τηλεόραση ή streamer</span><span lang="ru">Установить на ТВ или приставку</span>
         </a>
       </div>
       <p class="ver" id="ver" aria-live="polite"></p>
     </div>
     <div class="devices"><div class="tilt" id="tilt">
-      <div class="tv"><span class="live"><span lang="he">שידור חי</span><span lang="en">LIVE</span></span><span class="glare"></span><img src="img/tv.png" width="960" height="540" alt="buffyTV on a TV: home screen with recently watched channels"></div>
+      <div class="tv"><span class="live"><span lang="he">שידור חי</span><span lang="en">LIVE</span><span lang="el">ΖΩΝΤΑΝΑ</span><span lang="ru">ЭФИР</span></span><span class="glare"></span><img src="img/tv.png" width="960" height="540" alt="buffyTV on a TV: home screen with recently watched channels"></div>
       <div class="phone"><img src="img/phone.png" width="618" height="1100" alt="buffyTV on a phone"></div>
     </div></div>
   </div>
@@ -557,56 +558,56 @@
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat" data-reveal><b><span class="n" data-to="1400">1,400</span>+</b><span lang="he">ערוצים מכל העולם</span><span lang="en">channels worldwide</span></div>
-    <div class="stat" data-reveal style="--i:1"><b><span class="n" data-to="24">24</span>/7</b><span lang="he">שידור חי, בלי הפסקה</span><span lang="en">live, around the clock</span></div>
-    <div class="stat" data-reveal style="--i:2"><b><span class="n" data-to="5">5</span></b><span lang="he">סוגי מכשירים: טלוויזיה, סטרימר, טלפון, טאבלט ורכב</span><span lang="en">device types: TV, streamer, phone, tablet and car</span></div>
-    <div class="stat" data-reveal style="--i:3"><b>₪<span class="n" data-to="0">0</span></b><span lang="he">בחינם, בלי הרשמה</span><span lang="en">free, no sign-up</span></div>
+    <div class="stat" data-reveal><b><span class="n" data-to="1400">1,400</span>+</b><span lang="he">ערוצים מכל העולם</span><span lang="en">channels worldwide</span><span lang="el">κανάλια από όλο τον κόσμο</span><span lang="ru">каналов со всего мира</span></div>
+    <div class="stat" data-reveal style="--i:1"><b><span class="n" data-to="24">24</span>/7</b><span lang="he">שידור חי, בלי הפסקה</span><span lang="en">live, around the clock</span><span lang="el">ζωντανά, όλο το εικοσιτετράωρο</span><span lang="ru">в эфире круглосуточно</span></div>
+    <div class="stat" data-reveal style="--i:2"><b><span class="n" data-to="5">5</span></b><span lang="he">סוגי מכשירים: טלוויזיה, סטרימר, טלפון, טאבלט ורכב</span><span lang="en">device types: TV, streamer, phone, tablet and car</span><span lang="el">τύποι συσκευών: τηλεόραση, streamer, κινητό, tablet και αυτοκίνητο</span><span lang="ru">типов устройств: ТВ, приставка, телефон, планшет и автомобиль</span></div>
+    <div class="stat" data-reveal style="--i:3"><b>₪<span class="n" data-to="0">0</span></b><span lang="he">בחינם, בלי הרשמה</span><span lang="en">free, no sign-up</span><span lang="el">δωρεάν, χωρίς εγγραφή</span><span lang="ru">бесплатно, без регистрации</span></div>
   </div>
 </div>
 
 <section id="features">
   <div class="wrap">
-    <h2 data-reveal><span lang="he">מה יש בפנים</span><span lang="en">What's inside</span></h2>
+    <h2 data-reveal><span lang="he">מה יש בפנים</span><span lang="en">What's inside</span><span lang="el">Τι περιέχει</span><span lang="ru">Что внутри</span></h2>
     <p class="sub" data-reveal style="--i:1">
       <span lang="he">אפליקציה אחת לכל מה שרץ בשידור חי. נפתחת מהר, זוכרת מה אהבתם, ופשוט עובדת.</span>
-      <span lang="en">One app for everything live. Opens fast, remembers what you like, and just works.</span>
+      <span lang="en">One app for everything live. Opens fast, remembers what you like, and just works.</span><span lang="el">Μία εφαρμογή για ό,τι μεταδίδεται ζωντανά. Ανοίγει γρήγορα, θυμάται τι σας αρέσει και απλώς δουλεύει.</span><span lang="ru">Одно приложение для всего, что идёт в эфире. Быстро открывается, помнит, что вам нравится, и просто работает.</span>
     </p>
     <div class="features">
       <div class="feature" data-reveal style="--i:0">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3><span lang="he">ערוצי ישראל</span><span lang="en">Israeli channels</span></h3>
-        <p><span lang="he">החדשות, הבידור והספורט של כאן, בשידור חי ובאיכות טובה.</span><span lang="en">News, entertainment and more from Israel, live and in good quality.</span></p>
+        <h3><span lang="he">ערוצי ישראל</span><span lang="en">Israeli channels</span><span lang="el">Ισραηλινά κανάλια</span><span lang="ru">Израильские каналы</span></h3>
+        <p><span lang="he">החדשות, הבידור והספורט של כאן, בשידור חי ובאיכות טובה.</span><span lang="en">News, entertainment and more from Israel, live and in good quality.</span><span lang="el">Ειδήσεις, ψυχαγωγία και πολλά ακόμα από το Ισραήλ, ζωντανά και σε καλή ποιότητα.</span><span lang="ru">Новости, развлечения и не только из Израиля, в прямом эфире и в хорошем качестве.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:1">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-        <h3><span lang="he">טלוויזיה מהעולם</span><span lang="en">TV from the world</span></h3>
-        <p><span lang="he">ערוצים ממדינות רבות, מסודרים לפי מדינה ונושא.</span><span lang="en">Channels from many countries, sorted by country and topic.</span></p>
+        <h3><span lang="he">טלוויזיה מהעולם</span><span lang="en">TV from the world</span><span lang="el">Τηλεόραση από τον κόσμο</span><span lang="ru">ТВ со всего мира</span></h3>
+        <p><span lang="he">ערוצים ממדינות רבות, מסודרים לפי מדינה ונושא.</span><span lang="en">Channels from many countries, sorted by country and topic.</span><span lang="el">Κανάλια από πολλές χώρες, ταξινομημένα ανά χώρα και θέμα.</span><span lang="ru">Каналы из многих стран, по странам и темам.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:2">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-4"/><circle cx="8" cy="14" r="2"/><path d="M14 13h3M14 16h3"/></svg></div>
-        <h3><span lang="he">רדיו</span><span lang="en">Radio</span></h3>
-        <p><span lang="he">תחנות מוזיקה וחדשות שממשיכות להתנגן גם כשהמסך כבוי.</span><span lang="en">Music and news stations that keep playing with the screen off.</span></p>
+        <h3><span lang="he">רדיו</span><span lang="en">Radio</span><span lang="el">Ραδιόφωνο</span><span lang="ru">Радио</span></h3>
+        <p><span lang="he">תחנות מוזיקה וחדשות שממשיכות להתנגן גם כשהמסך כבוי.</span><span lang="en">Music and news stations that keep playing with the screen off.</span><span lang="el">Μουσικοί και ειδησεογραφικοί σταθμοί που συνεχίζουν να παίζουν με σβηστή οθόνη.</span><span lang="ru">Музыкальные и новостные станции, которые играют даже с выключенным экраном.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:3">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div>
-        <h3><span lang="he">מועדפים</span><span lang="en">Favorites</span></h3>
-        <p><span lang="he">סמנו כוכב והערוץ מחכה לכם במסך הבית, ליד מה שצפיתם לאחרונה.</span><span lang="en">Star a channel and it waits on the home screen, next to what you watched last.</span></p>
+        <h3><span lang="he">מועדפים</span><span lang="en">Favorites</span><span lang="el">Αγαπημένα</span><span lang="ru">Избранное</span></h3>
+        <p><span lang="he">סמנו כוכב והערוץ מחכה לכם במסך הבית, ליד מה שצפיתם לאחרונה.</span><span lang="en">Star a channel and it waits on the home screen, next to what you watched last.</span><span lang="el">Βάλτε αστέρι σε ένα κανάλι και σας περιμένει στην αρχική οθόνη, δίπλα σε ό,τι είδατε τελευταία.</span><span lang="ru">Отметьте канал звёздочкой, и он будет ждать на главном экране рядом с недавно просмотренным.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:4">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="4"/><circle cx="12" cy="8" r="2"/><path d="M12 14v.01M10 17h4"/></svg></div>
-        <h3><span lang="he">בנוי לשלט</span><span lang="en">Made for the remote</span></h3>
-        <p><span lang="he">לטלוויזיות חכמות ולכל סטרימר אנדרואיד (Android TV, Google TV, Fire TV). עובד גם בטלפון ובטאבלט.</span><span lang="en">For smart TVs and any Android streamer (Android TV, Google TV, Fire TV). Works on phones and tablets too.</span></p>
+        <h3><span lang="he">בנוי לשלט</span><span lang="en">Made for the remote</span><span lang="el">Φτιαγμένο για το τηλεχειριστήριο</span><span lang="ru">Создано для пульта</span></h3>
+        <p><span lang="he">לטלוויזיות חכמות ולכל סטרימר אנדרואיד (Android TV, Google TV, Fire TV). עובד גם בטלפון ובטאבלט.</span><span lang="en">For smart TVs and any Android streamer (Android TV, Google TV, Fire TV). Works on phones and tablets too.</span><span lang="el">Για smart TV και κάθε Android streamer (Android TV, Google TV, Fire TV). Λειτουργεί και σε κινητά και tablet.</span><span lang="ru">Для смарт-ТВ и любой Android-приставки (Android TV, Google TV, Fire TV). Работает и на телефонах и планшетах.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:5">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
-        <h3><span lang="he">מתעדכנת לבד</span><span lang="en">Updates itself</span></h3>
-        <p><span lang="he">כשיוצאת גרסה חדשה, האפליקציה מציעה לעדכן. לא צריך להתקין שוב.</span><span lang="en">When a new version is out, the app offers to update. No reinstalling.</span></p>
+        <h3><span lang="he">מתעדכנת לבד</span><span lang="en">Updates itself</span><span lang="el">Ενημερώνεται μόνο του</span><span lang="ru">Обновляется само</span></h3>
+        <p><span lang="he">כשיוצאת גרסה חדשה, האפליקציה מציעה לעדכן. לא צריך להתקין שוב.</span><span lang="en">When a new version is out, the app offers to update. No reinstalling.</span><span lang="el">Όταν βγαίνει νέα έκδοση, η εφαρμογή προτείνει ενημέρωση. Χωρίς επανεγκατάσταση.</span><span lang="ru">Когда выходит новая версия, приложение предлагает обновиться. Переустанавливать не нужно.</span></p>
       </div>
       <div class="feature feature-car" data-reveal style="--i:6">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
         <div>
-          <h3><span lang="he">גם ברכב</span><span lang="en">In the car too</span></h3>
-          <p><span lang="he">מתקינים על מסך המולטימדיה של הרכב (מבוסס אנדרואיד) ומקבלים רדיו וערוצים לכל הדרך. בנסיעה מאזינים, וצופים רק כשהרכב עומד.</span><span lang="en">Install it on your car's Android multimedia screen for radio and channels on every drive. Listen while driving, watch only when parked.</span></p>
+          <h3><span lang="he">גם ברכב</span><span lang="en">In the car too</span><span lang="el">Και στο αυτοκίνητο</span><span lang="ru">И в машине</span></h3>
+          <p><span lang="he">מתקינים על מסך המולטימדיה של הרכב (מבוסס אנדרואיד) ומקבלים רדיו וערוצים לכל הדרך. בנסיעה מאזינים, וצופים רק כשהרכב עומד.</span><span lang="en">Install it on your car's Android multimedia screen for radio and channels on every drive. Listen while driving, watch only when parked.</span><span lang="el">Εγκαταστήστε το στην οθόνη πολυμέσων Android του αυτοκινήτου για ραδιόφωνο και κανάλια σε κάθε διαδρομή. Ακούτε ενώ οδηγείτε, βλέπετε μόνο όταν είστε σταθμευμένοι.</span><span lang="ru">Установите на Android-мультимедиа автомобиля: радио и каналы в любой поездке. В движении — слушать, смотреть — только на стоянке.</span></p>
         </div>
       </div>
     </div>
@@ -616,37 +617,37 @@
           <div class="s-ui" aria-hidden="true">
             <div class="s-top">
               <span class="s-logo"><img src="img/icon.png" alt="">buffy<b>TV</b></span>
-              <nav class="s-tabs"><span class="on"><span lang="he">בית</span><span lang="en">Home</span></span><span><span lang="he">ישראל</span><span lang="en">Israel</span></span><span><span lang="he">עולם</span><span lang="en">World</span></span><span><span lang="he">ספורט</span><span lang="en">Sports</span></span><span><span lang="he">רדיו</span><span lang="en">Radio</span></span></nav>
+              <nav class="s-tabs"><span class="on"><span lang="he">בית</span><span lang="en">Home</span><span lang="el">Αρχική</span><span lang="ru">Главная</span></span><span><span lang="he">ישראל</span><span lang="en">Israel</span><span lang="el">Ισραήλ</span><span lang="ru">Израиль</span></span><span><span lang="he">עולם</span><span lang="en">World</span><span lang="el">Κόσμος</span><span lang="ru">Мир</span></span><span><span lang="he">ספורט</span><span lang="en">Sports</span><span lang="el">Αθλητικά</span><span lang="ru">Спорт</span></span><span><span lang="he">רדיו</span><span lang="en">Radio</span><span lang="el">Ραδιόφωνο</span><span lang="ru">Радио</span></span></nav>
               <time class="s-clk">21:45</time>
             </div>
             <div class="s-pane s-home on">
-              <h5><span lang="he">צפיתם לאחרונה</span><span lang="en">Recently watched</span></h5>
-              <div class="s-cards"><div class="s-c" style="--g:linear-gradient(135deg,#2B5DA8,#16305A)"><span lang="he">חדשות</span><span lang="en">News</span><small><span lang="he">שידור חי</span><span lang="en">Live</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#7A3FA8,#3A1E5A)"><span lang="he">מוזיקה</span><span lang="en">Music</span><small><span lang="he">קליפים</span><span lang="en">Videos</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#A8553F,#5A2A1E)"><span lang="he">סרטים</span><span lang="en">Movies</span><small><span lang="he">קלאסיקות</span><span lang="en">Classics</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#3FA87A,#1E5A40)"><span lang="he">ילדים</span><span lang="en">Kids</span><small><span lang="he">אנימציה</span><span lang="en">Cartoons</span></small></div></div>
-              <h5><span lang="he">ערוצים מהעולם</span><span lang="en">World channels</span></h5>
-              <div class="s-cards"><div class="s-c" style="--g:linear-gradient(135deg,#A88F3F,#5A4A1E)"><span lang="he">תעודה</span><span lang="en">Docs</span><small><span lang="he">טבע</span><span lang="en">Nature</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#3F8FA8,#1E4A5A)"><span lang="he">מסעות</span><span lang="en">Travel</span><small><span lang="he">עולם</span><span lang="en">World</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#A83F5E,#5A1E30)"><span lang="he">בידור</span><span lang="en">Shows</span><small><span lang="he">כללי</span><span lang="en">General</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#5E6A6C,#2A3436)"><span lang="he">רדיו</span><span lang="en">Radio</span><small><span lang="he">מוזיקה</span><span lang="en">Music</span></small></div></div>
+              <h5><span lang="he">צפיתם לאחרונה</span><span lang="en">Recently watched</span><span lang="el">Είδατε πρόσφατα</span><span lang="ru">Недавно смотрели</span></h5>
+              <div class="s-cards"><div class="s-c" style="--g:linear-gradient(135deg,#2B5DA8,#16305A)"><span lang="he">חדשות</span><span lang="en">News</span><span lang="el">Ειδήσεις</span><span lang="ru">Новости</span><small><span lang="he">שידור חי</span><span lang="en">Live</span><span lang="el">Ζωντανά</span><span lang="ru">Эфир</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#7A3FA8,#3A1E5A)"><span lang="he">מוזיקה</span><span lang="en">Music</span><span lang="el">Μουσική</span><span lang="ru">Музыка</span><small><span lang="he">קליפים</span><span lang="en">Videos</span><span lang="el">Βίντεο</span><span lang="ru">Клипы</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#A8553F,#5A2A1E)"><span lang="he">סרטים</span><span lang="en">Movies</span><span lang="el">Ταινίες</span><span lang="ru">Фильмы</span><small><span lang="he">קלאסיקות</span><span lang="en">Classics</span><span lang="el">Κλασικά</span><span lang="ru">Классика</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#3FA87A,#1E5A40)"><span lang="he">ילדים</span><span lang="en">Kids</span><span lang="el">Παιδικά</span><span lang="ru">Детям</span><small><span lang="he">אנימציה</span><span lang="en">Cartoons</span><span lang="el">Κινούμενα σχέδια</span><span lang="ru">Мультфильмы</span></small></div></div>
+              <h5><span lang="he">ערוצים מהעולם</span><span lang="en">World channels</span><span lang="el">Κανάλια από τον κόσμο</span><span lang="ru">Каналы мира</span></h5>
+              <div class="s-cards"><div class="s-c" style="--g:linear-gradient(135deg,#A88F3F,#5A4A1E)"><span lang="he">תעודה</span><span lang="en">Docs</span><span lang="el">Ντοκιμαντέρ</span><span lang="ru">Документальное</span><small><span lang="he">טבע</span><span lang="en">Nature</span><span lang="el">Φύση</span><span lang="ru">Природа</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#3F8FA8,#1E4A5A)"><span lang="he">מסעות</span><span lang="en">Travel</span><span lang="el">Ταξίδια</span><span lang="ru">Путешествия</span><small><span lang="he">עולם</span><span lang="en">World</span><span lang="el">Κόσμος</span><span lang="ru">Мир</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#A83F5E,#5A1E30)"><span lang="he">בידור</span><span lang="en">Shows</span><span lang="el">Ψυχαγωγία</span><span lang="ru">Шоу</span><small><span lang="he">כללי</span><span lang="en">General</span><span lang="el">Γενικά</span><span lang="ru">Общее</span></small></div><div class="s-c" style="--g:linear-gradient(135deg,#5E6A6C,#2A3436)"><span lang="he">רדיו</span><span lang="en">Radio</span><span lang="el">Ραδιόφωνο</span><span lang="ru">Радио</span><small><span lang="he">מוזיקה</span><span lang="en">Music</span><span lang="el">Μουσική</span><span lang="ru">Музыка</span></small></div></div>
             </div>
             <div class="s-pane s-sports">
-              <h5><span class="dot"></span><span lang="he">ספורט · בשידור חי עכשיו</span><span lang="en">Sports · live now</span></h5>
+              <h5><span class="dot"></span><span lang="he">ספורט · בשידור חי עכשיו</span><span lang="en">Sports · live now</span><span lang="el">Αθλητικά · ζωντανά τώρα</span><span lang="ru">Спорт · сейчас в эфире</span></h5>
               <div class="s-grid">
-                <div class="s-big" id="spCard"><img src="img/sport-live.jpg" alt=""><span class="s-pill"><span lang="he">שידור חי</span><span lang="en">LIVE</span></span><div class="t"><span lang="he">FIFA+ · כדורגל</span><span lang="en">FIFA+ · Football</span><small><span lang="he">ספורט מכל העולם</span><span lang="en">Sports from around the world</span></small></div></div>
-                <div class="s-sm" style="--g:linear-gradient(135deg,#C2672E,#5E2A12)"><span class="s-pill"><span lang="he">חי</span><span lang="en">LIVE</span></span><span lang="he">כדורסל</span><span lang="en">Basketball</span><small><span lang="he">רבע שלישי</span><span lang="en">3rd quarter</span></small><div class="pb"><i style="--p:62%"></i></div></div>
-                <div class="s-sm" style="--g:linear-gradient(135deg,#3E8F3A,#1A4A1C)"><span class="s-pill"><span lang="he">חי</span><span lang="en">LIVE</span></span><span lang="he">טניס</span><span lang="en">Tennis</span><small><span lang="he">מערכה מכרעת</span><span lang="en">Final set</span></small><div class="pb"><i style="--p:81%"></i></div></div>
-                <div class="s-sm" style="--g:linear-gradient(135deg,#B83A3A,#4E1414)"><span class="s-pill"><span lang="he">חי</span><span lang="en">LIVE</span></span><span lang="he">מרוצים</span><span lang="en">Racing</span><small><span lang="he">הקפה 41</span><span lang="en">Lap 41</span></small><div class="pb"><i style="--p:44%"></i></div></div>
+                <div class="s-big" id="spCard"><img src="img/sport-live.jpg" alt=""><span class="s-pill"><span lang="he">שידור חי</span><span lang="en">LIVE</span><span lang="el">ΖΩΝΤΑΝΑ</span><span lang="ru">ЭФИР</span></span><div class="t"><span lang="he">FIFA+ · כדורגל</span><span lang="en">FIFA+ · Football</span><span lang="el">FIFA+ · Ποδόσφαιρο</span><span lang="ru">FIFA+ · Футбол</span><small><span lang="he">ספורט מכל העולם</span><span lang="en">Sports from around the world</span><span lang="el">Αθλητικά από όλο τον κόσμο</span><span lang="ru">Спорт со всего мира</span></small></div></div>
+                <div class="s-sm" style="--g:linear-gradient(135deg,#C2672E,#5E2A12)"><span class="s-pill"><span lang="he">חי</span><span lang="en">LIVE</span><span lang="el">ΖΩΝΤΑΝΑ</span><span lang="ru">ЭФИР</span></span><span lang="he">כדורסל</span><span lang="en">Basketball</span><span lang="el">Μπάσκετ</span><span lang="ru">Баскетбол</span><small><span lang="he">רבע שלישי</span><span lang="en">3rd quarter</span><span lang="el">3η περίοδος</span><span lang="ru">3-я четверть</span></small><div class="pb"><i style="--p:62%"></i></div></div>
+                <div class="s-sm" style="--g:linear-gradient(135deg,#3E8F3A,#1A4A1C)"><span class="s-pill"><span lang="he">חי</span><span lang="en">LIVE</span><span lang="el">ΖΩΝΤΑΝΑ</span><span lang="ru">ЭФИР</span></span><span lang="he">טניס</span><span lang="en">Tennis</span><span lang="el">Τένις</span><span lang="ru">Теннис</span><small><span lang="he">מערכה מכרעת</span><span lang="en">Final set</span><span lang="el">Τελευταίο σετ</span><span lang="ru">Решающий сет</span></small><div class="pb"><i style="--p:81%"></i></div></div>
+                <div class="s-sm" style="--g:linear-gradient(135deg,#B83A3A,#4E1414)"><span class="s-pill"><span lang="he">חי</span><span lang="en">LIVE</span><span lang="el">ΖΩΝΤΑΝΑ</span><span lang="ru">ЭФИР</span></span><span lang="he">מרוצים</span><span lang="en">Racing</span><span lang="el">Αγώνες</span><span lang="ru">Гонки</span><small><span lang="he">הקפה 41</span><span lang="en">Lap 41</span><span lang="el">Γύρος 41</span><span lang="ru">Круг 41</span></small><div class="pb"><i style="--p:44%"></i></div></div>
               </div>
             </div>
           </div>
           <div class="s-live" id="spLive" aria-hidden="true">
             <video class="s-frame" id="spVid" src="img/sport-live.mp4" poster="img/sport-live.jpg" width="1280" height="720" muted playsinline loop preload="metadata"></video>
             <span class="s-play" id="spPlay"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="#fff"/></svg></span>
-            <div class="s-ctrl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg><span><span>FIFA+</span></span><div class="bar"><i></i></div><span class="lvp"><span lang="he">● שידור חי</span><span lang="en">● LIVE</span></span></div>
+            <div class="s-ctrl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg><span><span>FIFA+</span></span><div class="bar"><i></i></div><span class="lvp"><span lang="he">● שידור חי</span><span lang="en">● LIVE</span><span lang="el">● ΖΩΝΤΑΝΑ</span><span lang="ru">● ЭФИР</span></span></div>
           </div>
           <span class="s-ok" id="spOk"></span>
         </div>
-        <figcaption><span lang="he">ספורט בשידור חי, ישר לסלון</span><span lang="en">Live sports, straight to your living room</span><a href="#install"><span lang="he">להתקנה ←</span><span lang="en">Install →</span></a></figcaption>
+        <figcaption><span lang="he">ספורט בשידור חי, ישר לסלון</span><span lang="en">Live sports, straight to your living room</span><span lang="el">Ζωντανά αθλητικά, κατευθείαν στο σαλόνι σας</span><span lang="ru">Спорт в прямом эфире прямо в вашей гостиной</span><a href="#install"><span lang="he">להתקנה ←</span><span lang="en">Install →</span><span lang="el">Εγκατάσταση →</span><span lang="ru">Установить →</span></a></figcaption>
       </figure>
       <figure data-reveal="zoom" style="--i:2">
         <img src="img/tv.png" width="960" height="540" loading="lazy" alt="buffyTV home screen on a TV">
-        <figcaption><span lang="he">מסך הבית, במצב כהה</span><span lang="en">Home screen, dark mode</span></figcaption>
+        <figcaption><span lang="he">מסך הבית, במצב כהה</span><span lang="en">Home screen, dark mode</span><span lang="el">Αρχική οθόνη, σκούρο θέμα</span><span lang="ru">Главный экран, тёмная тема</span></figcaption>
       </figure>
     </div>
   </div>
@@ -654,8 +655,8 @@
 
 <section class="demo-sec" id="demo">
   <div class="wrap">
-    <h2 data-reveal><span lang="he">ככה מתקינים, צעד אחר צעד</span><span lang="en">See how to install it</span></h2>
-    <p class="sub" data-reveal style="--i:1"><span lang="he">כך זה נראה על המסך של הטלוויזיה או הסטרימר. אפשר לעצור, ולקפוץ לכל שלב.</span><span lang="en">This is what you'll see on your TV or streamer. Pause any time, or jump to any step.</span></p>
+    <h2 data-reveal><span lang="he">ככה מתקינים, צעד אחר צעד</span><span lang="en">See how to install it</span><span lang="el">Δείτε πώς εγκαθίσταται</span><span lang="ru">Как установить</span></h2>
+    <p class="sub" data-reveal style="--i:1"><span lang="he">כך זה נראה על המסך של הטלוויזיה או הסטרימר. אפשר לעצור, ולקפוץ לכל שלב.</span><span lang="en">This is what you'll see on your TV or streamer. Pause any time, or jump to any step.</span><span lang="el">Αυτό θα δείτε στην τηλεόραση ή στο streamer. Σταματήστε όποτε θέλετε ή πηγαίνετε σε οποιοδήποτε βήμα.</span><span lang="ru">Так это выглядит на телевизоре или приставке. Можно поставить на паузу или перейти к любому шагу.</span></p>
     <div class="player" data-reveal="zoom" id="player">
       <div class="bezel">
         <div class="screen" role="img" aria-label="Simulated install of buffyTV on an Android TV streamer">
@@ -697,11 +698,11 @@
           <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
         </button>
         <ol class="chapters" id="chaps">
-          <li><button type="button"><span class="track2"><i></i></span><span class="num">1</span><span class="lbl"><span lang="he">מתקינים Downloader</span><span lang="en">Get Downloader</span></span></button></li>
-          <li><button type="button"><span class="track2"><i></i></span><span class="num">2</span><span class="lbl"><span lang="he">מקלידים 9441406</span><span lang="en">Type 9441406</span></span></button></li>
-          <li><button type="button"><span class="track2"><i></i></span><span class="num">3</span><span class="lbl"><span lang="he">מחכים להורדה</span><span lang="en">Wait for download</span></span></button></li>
-          <li><button type="button"><span class="track2"><i></i></span><span class="num">4</span><span class="lbl"><span lang="he">לוחצים Install</span><span lang="en">Press Install</span></span></button></li>
-          <li><button type="button"><span class="track2"><i></i></span><span class="num">5</span><span class="lbl"><span lang="he">צופים</span><span lang="en">Watch</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">1</span><span class="lbl"><span lang="he">מתקינים Downloader</span><span lang="en">Get Downloader</span><span lang="el">Εγκατάσταση Downloader</span><span lang="ru">Установите Downloader</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">2</span><span class="lbl"><span lang="he">מקלידים 9441406</span><span lang="en">Type 9441406</span><span lang="el">Πληκτρολογήστε 9441406</span><span lang="ru">Введите 9441406</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">3</span><span class="lbl"><span lang="he">מחכים להורדה</span><span lang="en">Wait for download</span><span lang="el">Αναμονή λήψης</span><span lang="ru">Дождитесь загрузки</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">4</span><span class="lbl"><span lang="he">לוחצים Install</span><span lang="en">Press Install</span><span lang="el">Πατήστε Install</span><span lang="ru">Нажмите Install</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">5</span><span class="lbl"><span lang="he">צופים</span><span lang="en">Watch</span><span lang="el">Παρακολούθηση</span><span lang="ru">Смотрите</span></span></button></li>
         </ol>
       </div>
     </div>
@@ -711,34 +712,34 @@
 <section class="install" id="install">
   <div class="wrap">
     <div>
-      <h2 data-reveal><span lang="he">התקנה בטלוויזיה או בסטרימר</span><span lang="en">Install on a TV or streamer</span></h2>
-      <p class="sub" data-reveal style="--i:1"><span lang="he">עובד בכל טלוויזיה חכמה ובכל סטרימר אנדרואיד שמחובר לטלוויזיה. פחות מדקה, עם השלט בלבד.</span><span lang="en">Works on any smart TV and any Android streamer plugged into your TV. Under a minute, with just the remote.</span></p>
+      <h2 data-reveal><span lang="he">התקנה בטלוויזיה או בסטרימר</span><span lang="en">Install on a TV or streamer</span><span lang="el">Εγκατάσταση σε τηλεόραση ή streamer</span><span lang="ru">Установка на ТВ или приставку</span></h2>
+      <p class="sub" data-reveal style="--i:1"><span lang="he">עובד בכל טלוויזיה חכמה ובכל סטרימר אנדרואיד שמחובר לטלוויזיה. פחות מדקה, עם השלט בלבד.</span><span lang="en">Works on any smart TV and any Android streamer plugged into your TV. Under a minute, with just the remote.</span><span lang="el">Λειτουργεί σε κάθε smart TV και σε κάθε Android streamer συνδεδεμένο στην τηλεόραση. Λιγότερο από ένα λεπτό, μόνο με το τηλεχειριστήριο.</span><span lang="ru">Работает на любом смарт-ТВ и любой Android-приставке, подключённой к телевизору. Меньше минуты, только с пультом.</span></p>
       <ol class="steps">
-        <li data-reveal style="--i:0"><strong><span lang="he">התקינו את Downloader</span><span lang="en">Install Downloader</span></strong>
-          <span class="d"><span lang="he">חפשו "Downloader" בחנות האפליקציות של הטלוויזיה או הסטרימר (Google Play או Amazon Appstore) והתקינו. זו אפליקציה חינמית של AFTVnews.</span><span lang="en">Search for "Downloader" in your TV or streamer's app store (Google Play or Amazon Appstore) and install it. It's a free app by AFTVnews.</span></span></li>
-        <li data-reveal style="--i:1"><strong><span lang="he">הקלידו את הקוד</span><span lang="en">Type the code</span></strong>
-          <span class="d"><span lang="he">פתחו את Downloader, הקלידו 9441406 בשורת הכתובת ולחצו Go.</span><span lang="en">Open Downloader, type 9441406 in the address bar and press Go.</span></span></li>
-        <li data-reveal style="--i:2"><strong><span lang="he">התקינו את buffyTV</span><span lang="en">Install buffyTV</span></strong>
-          <span class="d"><span lang="he">כשההורדה מסתיימת לחצו Install. אם הטלוויזיה מבקשת, אשרו ל-Downloader להתקין אפליקציות.</span><span lang="en">When the download finishes, press Install. If the TV asks, allow Downloader to install apps.</span></span></li>
-        <li data-reveal style="--i:3"><strong><span lang="he">פתחו וצפו</span><span lang="en">Open and watch</span></strong>
-          <span class="d"><span lang="he">buffyTV מופיעה ברשימת האפליקציות. מכאן היא מתעדכנת לבד.</span><span lang="en">buffyTV shows up in your apps. From here it keeps itself up to date.</span></span></li>
+        <li data-reveal style="--i:0"><strong><span lang="he">התקינו את Downloader</span><span lang="en">Install Downloader</span><span lang="el">Εγκαταστήστε το Downloader</span><span lang="ru">Установите Downloader</span></strong>
+          <span class="d"><span lang="he">חפשו "Downloader" בחנות האפליקציות של הטלוויזיה או הסטרימר (Google Play או Amazon Appstore) והתקינו. זו אפליקציה חינמית של AFTVnews.</span><span lang="en">Search for "Downloader" in your TV or streamer's app store (Google Play or Amazon Appstore) and install it. It's a free app by AFTVnews.</span><span lang="el">Αναζητήστε «Downloader» στο κατάστημα εφαρμογών της τηλεόρασης ή του streamer (Google Play ή Amazon Appstore) και εγκαταστήστε το. Είναι δωρεάν εφαρμογή της AFTVnews.</span><span lang="ru">Найдите «Downloader» в магазине приложений телевизора или приставки (Google Play или Amazon Appstore) и установите. Это бесплатное приложение от AFTVnews.</span></span></li>
+        <li data-reveal style="--i:1"><strong><span lang="he">הקלידו את הקוד</span><span lang="en">Type the code</span><span lang="el">Πληκτρολογήστε τον κωδικό</span><span lang="ru">Введите код</span></strong>
+          <span class="d"><span lang="he">פתחו את Downloader, הקלידו 9441406 בשורת הכתובת ולחצו Go.</span><span lang="en">Open Downloader, type 9441406 in the address bar and press Go.</span><span lang="el">Ανοίξτε το Downloader, πληκτρολογήστε 9441406 στη γραμμή διευθύνσεων και πατήστε Go.</span><span lang="ru">Откройте Downloader, введите 9441406 в адресной строке и нажмите Go.</span></span></li>
+        <li data-reveal style="--i:2"><strong><span lang="he">התקינו את buffyTV</span><span lang="en">Install buffyTV</span><span lang="el">Εγκαταστήστε το buffyTV</span><span lang="ru">Установите buffyTV</span></strong>
+          <span class="d"><span lang="he">כשההורדה מסתיימת לחצו Install. אם הטלוויזיה מבקשת, אשרו ל-Downloader להתקין אפליקציות.</span><span lang="en">When the download finishes, press Install. If the TV asks, allow Downloader to install apps.</span><span lang="el">Όταν ολοκληρωθεί η λήψη, πατήστε Install. Αν το ζητήσει η τηλεόραση, επιτρέψτε στο Downloader να εγκαθιστά εφαρμογές.</span><span lang="ru">Когда загрузка завершится, нажмите Install. Если телевизор спросит, разрешите Downloader устанавливать приложения.</span></span></li>
+        <li data-reveal style="--i:3"><strong><span lang="he">פתחו וצפו</span><span lang="en">Open and watch</span><span lang="el">Ανοίξτε και δείτε</span><span lang="ru">Откройте и смотрите</span></strong>
+          <span class="d"><span lang="he">buffyTV מופיעה ברשימת האפליקציות. מכאן היא מתעדכנת לבד.</span><span lang="en">buffyTV shows up in your apps. From here it keeps itself up to date.</span><span lang="el">Το buffyTV εμφανίζεται στις εφαρμογές σας. Από εδώ και πέρα ενημερώνεται μόνο του.</span><span lang="ru">buffyTV появится среди ваших приложений. Дальше оно обновляется само.</span></span></li>
       </ol>
-      <p class="note" data-reveal><span lang="he">אחרי ההתקנה אפשר למחוק את Downloader, או להשאיר אותה לפעם הבאה.</span><span lang="en">You can remove Downloader after installing, or keep it for next time.</span></p>
+      <p class="note" data-reveal><span lang="he">אחרי ההתקנה אפשר למחוק את Downloader, או להשאיר אותה לפעם הבאה.</span><span lang="en">You can remove Downloader after installing, or keep it for next time.</span><span lang="el">Μπορείτε να αφαιρέσετε το Downloader μετά την εγκατάσταση ή να το κρατήσετε για την επόμενη φορά.</span><span lang="ru">После установки Downloader можно удалить или оставить на будущее.</span></p>
 
       <div class="phone-install" data-reveal>
-        <h3><span lang="he">בטלפון, בטאבלט או ברכב</span><span lang="en">On a phone, tablet or car screen</span></h3>
-        <p><span lang="he">הורידו את הקובץ, פתחו אותו ואשרו התקנה. אם המכשיר שואל, אפשרו לדפדפן להתקין אפליקציות.</span><span lang="en">Download the file, open it and confirm the install. If your device asks, allow your browser to install apps.</span></p>
-        <p class="note"><span lang="he">ברכב: מתאים למסכי מולטימדיה מבוססי אנדרואיד. בזמן נסיעה האזינו לרדיו, וצפו בווידאו רק כשהרכב עומד.</span><span lang="en">In the car: works on Android-based multimedia screens. While driving, listen to radio and watch video only when parked.</span></p>
+        <h3><span lang="he">בטלפון, בטאבלט או ברכב</span><span lang="en">On a phone, tablet or car screen</span><span lang="el">Σε κινητό, tablet ή οθόνη αυτοκινήτου</span><span lang="ru">На телефоне, планшете или экране автомобиля</span></h3>
+        <p><span lang="he">הורידו את הקובץ, פתחו אותו ואשרו התקנה. אם המכשיר שואל, אפשרו לדפדפן להתקין אפליקציות.</span><span lang="en">Download the file, open it and confirm the install. If your device asks, allow your browser to install apps.</span><span lang="el">Κατεβάστε το αρχείο, ανοίξτε το και επιβεβαιώστε την εγκατάσταση. Αν το ζητήσει η συσκευή, επιτρέψτε στον browser να εγκαθιστά εφαρμογές.</span><span lang="ru">Скачайте файл, откройте его и подтвердите установку. Если устройство спросит, разрешите браузеру устанавливать приложения.</span></p>
+        <p class="note"><span lang="he">ברכב: מתאים למסכי מולטימדיה מבוססי אנדרואיד. בזמן נסיעה האזינו לרדיו, וצפו בווידאו רק כשהרכב עומד.</span><span lang="en">In the car: works on Android-based multimedia screens. While driving, listen to radio and watch video only when parked.</span><span lang="el">Στο αυτοκίνητο: λειτουργεί σε οθόνες πολυμέσων με Android. Όσο οδηγείτε ακούτε ραδιόφωνο, και βλέπετε βίντεο μόνο όταν είστε σταθμευμένοι.</span><span lang="ru">В машине: работает на мультимедиа на базе Android. В движении — радио, видео — только на стоянке.</span></p>
         <a class="btn btn-primary" href="https://github.com/ShayTictuk/buffytv-releases/releases/latest/download/buffytv.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span lang="he">הורדה לאנדרואיד</span><span lang="en">Download for Android</span>
+          <span lang="he">הורדה לאנדרואיד</span><span lang="en">Download for Android</span><span lang="el">Λήψη για Android</span><span lang="ru">Скачать для Android</span>
         </a>
       </div>
     </div>
 
     <div class="remote" data-reveal="side" aria-label="Downloader code 9441406">
       <div class="remote-screen">
-        <small><span lang="he">קוד Downloader</span><span lang="en">Downloader code</span></small>
+        <small><span lang="he">קוד Downloader</span><span lang="en">Downloader code</span><span lang="el">Κωδικός Downloader</span><span lang="ru">Код для Downloader</span></small>
         <output id="code">9441406</output>
       </div>
       <div class="keys" aria-hidden="true">
@@ -747,7 +748,7 @@
         <button class="key" tabindex="-1">7</button><button class="key" tabindex="-1">8</button><button class="key" tabindex="-1">9</button>
         <button class="key zero" tabindex="-1">0</button>
       </div>
-      <button class="copy" id="copy" type="button"><span lang="he">העתקת הקוד</span><span lang="en">Copy code</span></button>
+      <button class="copy" id="copy" type="button"><span lang="he">העתקת הקוד</span><span lang="en">Copy code</span><span lang="el">Αντιγραφή κωδικού</span><span lang="ru">Скопировать код</span></button>
     </div>
   </div>
 </section>
@@ -760,46 +761,46 @@
         <path class="sh-line" pathLength="1" d="M32 5 L53 12.5 V29 C53 42.5 44.5 53.5 32 59 C19.5 53.5 11 42.5 11 29 V12.5 Z"/>
         <path class="sh-ck" pathLength="1" d="M22.5 32 L29 38.5 L42 25"/></svg></div>
       <div>
-        <h2 data-reveal><span lang="he">בטוח להתקנה</span><span lang="en">Safe to install</span></h2>
-        <p class="sub" data-reveal style="--i:1"><span lang="he">buffyTV לא מגיעה מחנות אפליקציות, אז הנה בדיוק מה מקבלים, ומה לא.</span><span lang="en">buffyTV doesn't come from an app store, so here's exactly what you get, and what you don't.</span></p>
+        <h2 data-reveal><span lang="he">בטוח להתקנה</span><span lang="en">Safe to install</span><span lang="el">Ασφαλές στην εγκατάσταση</span><span lang="ru">Безопасная установка</span></h2>
+        <p class="sub" data-reveal style="--i:1"><span lang="he">buffyTV לא מגיעה מחנות אפליקציות, אז הנה בדיוק מה מקבלים, ומה לא.</span><span lang="en">buffyTV doesn't come from an app store, so here's exactly what you get, and what you don't.</span><span lang="el">Το buffyTV δεν προέρχεται από κατάστημα εφαρμογών, γι' αυτό ορίστε τι ακριβώς παίρνετε και τι όχι.</span><span lang="ru">buffyTV не из магазина приложений, поэтому вот что именно вы получаете, а чего нет.</span></p>
       </div>
     </div>
     <div class="safe-grid">
       <div>
       <ul class="safe-list" data-safe>
       <li style="--i:0"><span class="tick" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" pathLength="1"/><path d="M10.5 17.5l4.4 4.4 8.6-9" pathLength="1"/></svg></span>
-        <div><h3><span lang="he">בלי הרשמה ובלי חשבון</span><span lang="en">No sign-up, no account</span></h3>
-        <p><span lang="he">לא מבקשים מייל, טלפון או סיסמה. פותחים וצופים.</span><span lang="en">No email, phone number or password. Open it and watch.</span></p></div></li>
+        <div><h3><span lang="he">בלי הרשמה ובלי חשבון</span><span lang="en">No sign-up, no account</span><span lang="el">Χωρίς εγγραφή, χωρίς λογαριασμό</span><span lang="ru">Без регистрации и аккаунта</span></h3>
+        <p><span lang="he">לא מבקשים מייל, טלפון או סיסמה. פותחים וצופים.</span><span lang="en">No email, phone number or password. Open it and watch.</span><span lang="el">Χωρίς email, αριθμό τηλεφώνου ή κωδικό. Ανοίγετε και βλέπετε.</span><span lang="ru">Без email, номера телефона и пароля. Открыли и смотрите.</span></p></div></li>
       <li style="--i:1"><span class="tick" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" pathLength="1"/><path d="M10.5 17.5l4.4 4.4 8.6-9" pathLength="1"/></svg></span>
-        <div><h3><span lang="he">בלי מעקב ובלי פרסומות באפליקציה</span><span lang="en">No tracking, no ad SDKs</span></h3>
-        <p><span lang="he">אין באפליקציה כלי ניתוח, מעקב או ספריות פרסום שאוספים מידע עליכם.</span><span lang="en">The app contains no analytics, tracking or ad libraries collecting data about you.</span></p></div></li>
+        <div><h3><span lang="he">בלי מעקב ובלי פרסומות באפליקציה</span><span lang="en">No tracking, no ad SDKs</span><span lang="el">Χωρίς παρακολούθηση, χωρίς διαφημιστικά SDK</span><span lang="ru">Без слежки и рекламных SDK</span></h3>
+        <p><span lang="he">אין באפליקציה כלי ניתוח, מעקב או ספריות פרסום שאוספים מידע עליכם.</span><span lang="en">The app contains no analytics, tracking or ad libraries collecting data about you.</span><span lang="el">Η εφαρμογή δεν περιέχει βιβλιοθήκες analytics, παρακολούθησης ή διαφημίσεων που συλλέγουν δεδομένα για εσάς.</span><span lang="ru">В приложении нет библиотек аналитики, слежки или рекламы, собирающих данные о вас.</span></p></div></li>
       <li style="--i:2"><span class="tick" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" pathLength="1"/><path d="M10.5 17.5l4.4 4.4 8.6-9" pathLength="1"/></svg></span>
-        <div><h3><span lang="he">חתומה דיגיטלית</span><span lang="en">Digitally signed</span></h3>
-        <p><span lang="he">כל גרסה חתומה באותו מפתח של buffyTV, ואנדרואיד לא תתקין מעליה עדכון שחתום במפתח אחר.</span><span lang="en">Every version is signed with the same buffyTV key, and Android won't install an update over it signed with a different one.</span></p></div></li>
+        <div><h3><span lang="he">חתומה דיגיטלית</span><span lang="en">Digitally signed</span><span lang="el">Ψηφιακά υπογεγραμμένο</span><span lang="ru">Цифровая подпись</span></h3>
+        <p><span lang="he">כל גרסה חתומה באותו מפתח של buffyTV, ואנדרואיד לא תתקין מעליה עדכון שחתום במפתח אחר.</span><span lang="en">Every version is signed with the same buffyTV key, and Android won't install an update over it signed with a different one.</span><span lang="el">Κάθε έκδοση υπογράφεται με το ίδιο κλειδί του buffyTV, και το Android δεν εγκαθιστά από πάνω ενημέρωση υπογεγραμμένη με άλλο κλειδί.</span><span lang="ru">Каждая версия подписана одним и тем же ключом buffyTV, и Android не установит поверх обновление с другой подписью.</span></p></div></li>
       <li style="--i:3"><span class="tick" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" pathLength="1"/><path d="M10.5 17.5l4.4 4.4 8.6-9" pathLength="1"/></svg></span>
-        <div><h3><span lang="he">עדכונים שנבדקים לפני התקנה</span><span lang="en">Updates checked before installing</span></h3>
-        <p><span lang="he">עדכונים יורדים מ-GitHub, והאפליקציה בודקת את טביעת האצבע (<span style="white-space:nowrap">SHA-256</span>) של הקובץ לפני שהיא מתקינה אותו.</span><span lang="en">Updates download from GitHub, and the app checks the file's <span style="white-space:nowrap">SHA-256</span> fingerprint before installing it.</span></p></div></li>
+        <div><h3><span lang="he">עדכונים שנבדקים לפני התקנה</span><span lang="en">Updates checked before installing</span><span lang="el">Οι ενημερώσεις ελέγχονται πριν την εγκατάσταση</span><span lang="ru">Обновления проверяются перед установкой</span></h3>
+        <p><span lang="he">עדכונים יורדים מ-GitHub, והאפליקציה בודקת את טביעת האצבע (<span style="white-space:nowrap">SHA-256</span>) של הקובץ לפני שהיא מתקינה אותו.</span><span lang="en">Updates download from GitHub, and the app checks the file's <span style="white-space:nowrap">SHA-256</span> fingerprint before installing it.</span><span lang="el">Οι ενημερώσεις κατεβαίνουν από το GitHub και η εφαρμογή ελέγχει το αποτύπωμα <span style="white-space:nowrap">SHA-256</span> του αρχείου πριν το εγκαταστήσει.</span><span lang="ru">Обновления скачиваются с GitHub, и приложение проверяет отпечаток <span style="white-space:nowrap">SHA-256</span> файла перед установкой.</span></p></div></li>
       </ul>
-      <p class="safe-src"><span lang="he">כל הגרסאות מפורסמות בגלוי ב</span><span lang="en">Every version is published openly on the </span><a href="https://github.com/ShayTictuk/buffytv-releases/releases" target="_blank" rel="noopener"><span lang="he">דף הגרסאות ב-GitHub</span><span lang="en">GitHub releases page</span></a>.</p>
+      <p class="safe-src"><span lang="he">כל הגרסאות מפורסמות בגלוי ב</span><span lang="en">Every version is published openly on the </span><span lang="el">Όλες οι εκδόσεις δημοσιεύονται ανοιχτά στη </span><span lang="ru">Все версии открыто публикуются на </span><a href="https://github.com/ShayTictuk/buffytv-releases/releases" target="_blank" rel="noopener"><span lang="he">דף הגרסאות ב-GitHub</span><span lang="en">GitHub releases page</span><span lang="el">σελίδα εκδόσεων στο GitHub</span><span lang="ru">странице релизов GitHub</span></a>.</p>
       </div>
       <div class="perm" data-safe>
         <div class="perm-top"><img src="img/icon.png" alt="" width="48" height="48">
-          <div><b>buffyTV</b><small><span lang="he">ההרשאות שהאפליקציה מבקשת</span><span lang="en">Permissions the app requests</span></small></div>
-          <span class="perm-pill"><span lang="he">הרשימה המלאה</span><span lang="en">Full list</span></span></div>
+          <div><b>buffyTV</b><small><span lang="he">ההרשאות שהאפליקציה מבקשת</span><span lang="en">Permissions the app requests</span><span lang="el">Άδειες που ζητά η εφαρμογή</span><span lang="ru">Разрешения, которые запрашивает приложение</span></small></div>
+          <span class="perm-pill"><span lang="he">הרשימה המלאה</span><span lang="en">Full list</span><span lang="el">Πλήρης λίστα</span><span lang="ru">Полный список</span></span></div>
         <ul class="perm-yes">
-        <li style="--i:0"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><div><b><span lang="he">אינטרנט</span><span lang="en">Internet</span></b>
-          <span class="d"><span lang="he">כדי להזרים ערוצים ולבדוק שיש חיבור.</span><span lang="en">To stream channels and check you're online.</span></span></div></li>
-        <li style="--i:1"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><div><b><span lang="he">ניגון ברקע</span><span lang="en">Background playback</span></b>
-          <span class="d"><span lang="he">השידור ממשיך גם כשהמסך כבה, עם פקדי ניגון בהתראה.</span><span lang="en">Keeps playing with the screen off, with controls in a notification.</span></span></div></li>
-        <li style="--i:2"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></span><div><b><span lang="he">ערוצים במסך הבית</span><span lang="en">Home-screen channels</span></b>
-          <span class="d"><span lang="he">שורת ערוצים במסך הבית של <bdi style="white-space:nowrap">Android TV</bdi>.</span><span lang="en">A channels row on the Android TV home screen.</span></span></div></li>
-        <li style="--i:3"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></span><div><b><span lang="he">בדיקת ערוצים יומית</span><span lang="en">Daily channel check</span></b>
-          <span class="d"><span lang="he">פעם ביום בודקת אילו ערוצים עובדים, גם אחרי הפעלה מחדש.</span><span lang="en">Once a day checks which channels work, also after a restart.</span></span></div></li>
-        <li style="--i:4"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span><div><b><span lang="he">התקנת עדכונים</span><span lang="en">Installing updates</span></b>
-          <span class="d"><span lang="he">רק כדי לעדכן את buffyTV עצמה.</span><span lang="en">Only to update buffyTV itself.</span></span></div></li>
+        <li style="--i:0"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><div><b><span lang="he">אינטרנט</span><span lang="en">Internet</span><span lang="el">Ίντερνετ</span><span lang="ru">Интернет</span></b>
+          <span class="d"><span lang="he">כדי להזרים ערוצים ולבדוק שיש חיבור.</span><span lang="en">To stream channels and check you're online.</span><span lang="el">Για τη μετάδοση καναλιών και τον έλεγχο σύνδεσης.</span><span lang="ru">Для трансляции каналов и проверки подключения.</span></span></div></li>
+        <li style="--i:1"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><div><b><span lang="he">ניגון ברקע</span><span lang="en">Background playback</span><span lang="el">Αναπαραγωγή στο παρασκήνιο</span><span lang="ru">Фоновое воспроизведение</span></b>
+          <span class="d"><span lang="he">השידור ממשיך גם כשהמסך כבה, עם פקדי ניגון בהתראה.</span><span lang="en">Keeps playing with the screen off, with controls in a notification.</span><span lang="el">Συνεχίζει να παίζει με σβηστή οθόνη, με χειριστήρια σε ειδοποίηση.</span><span lang="ru">Играет с выключенным экраном, управление в уведомлении.</span></span></div></li>
+        <li style="--i:2"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></span><div><b><span lang="he">ערוצים במסך הבית</span><span lang="en">Home-screen channels</span><span lang="el">Κανάλια στην αρχική οθόνη</span><span lang="ru">Каналы на главном экране</span></b>
+          <span class="d"><span lang="he">שורת ערוצים במסך הבית של <bdi style="white-space:nowrap">Android TV</bdi>.</span><span lang="en">A channels row on the Android TV home screen.</span><span lang="el">Μια σειρά καναλιών στην αρχική οθόνη του Android TV.</span><span lang="ru">Ряд каналов на главном экране Android TV.</span></span></div></li>
+        <li style="--i:3"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></span><div><b><span lang="he">בדיקת ערוצים יומית</span><span lang="en">Daily channel check</span><span lang="el">Καθημερινός έλεγχος καναλιών</span><span lang="ru">Ежедневная проверка каналов</span></b>
+          <span class="d"><span lang="he">פעם ביום בודקת אילו ערוצים עובדים, גם אחרי הפעלה מחדש.</span><span lang="en">Once a day checks which channels work, also after a restart.</span><span lang="el">Μία φορά την ημέρα ελέγχει ποια κανάλια λειτουργούν, και μετά από επανεκκίνηση.</span><span lang="ru">Раз в день проверяет, какие каналы работают, в том числе после перезагрузки.</span></span></div></li>
+        <li style="--i:4"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span><div><b><span lang="he">התקנת עדכונים</span><span lang="en">Installing updates</span><span lang="el">Εγκατάσταση ενημερώσεων</span><span lang="ru">Установка обновлений</span></b>
+          <span class="d"><span lang="he">רק כדי לעדכן את buffyTV עצמה.</span><span lang="en">Only to update buffyTV itself.</span><span lang="el">Μόνο για την ενημέρωση του ίδιου του buffyTV.</span><span lang="ru">Только чтобы обновлять сам buffyTV.</span></span></div></li>
         </ul>
-        <div class="perm-no"><p><span lang="he">לא מבקשת גישה ל:</span><span lang="en">Never asks for:</span></p>
-          <ul><li style="--i:0"><span lang="he">מצלמה</span><span lang="en">Camera</span></li><li style="--i:1"><span lang="he">מיקרופון</span><span lang="en">Microphone</span></li><li style="--i:2"><span lang="he">מיקום</span><span lang="en">Location</span></li><li style="--i:3"><span lang="he">אנשי קשר</span><span lang="en">Contacts</span></li><li style="--i:4"><span lang="he">תמונות וקבצים</span><span lang="en">Photos & files</span></li><li style="--i:5"><span lang="he">הודעות SMS</span><span lang="en">SMS</span></li></ul></div>
+        <div class="perm-no"><p><span lang="he">לא מבקשת גישה ל:</span><span lang="en">Never asks for:</span><span lang="el">Δεν ζητά ποτέ:</span><span lang="ru">Никогда не запрашивает:</span></p>
+          <ul><li style="--i:0"><span lang="he">מצלמה</span><span lang="en">Camera</span><span lang="el">Κάμερα</span><span lang="ru">Камера</span></li><li style="--i:1"><span lang="he">מיקרופון</span><span lang="en">Microphone</span><span lang="el">Μικρόφωνο</span><span lang="ru">Микрофон</span></li><li style="--i:2"><span lang="he">מיקום</span><span lang="en">Location</span><span lang="el">Τοποθεσία</span><span lang="ru">Местоположение</span></li><li style="--i:3"><span lang="he">אנשי קשר</span><span lang="en">Contacts</span><span lang="el">Επαφές</span><span lang="ru">Контакты</span></li><li style="--i:4"><span lang="he">תמונות וקבצים</span><span lang="en">Photos & files</span><span lang="el">Φωτογραφίες και αρχεία</span><span lang="ru">Фото и файлы</span></li><li style="--i:5"><span lang="he">הודעות SMS</span><span lang="en">SMS</span><span lang="el">SMS</span><span lang="ru">SMS</span></li></ul></div>
       </div>
     </div>
   </div>
@@ -816,13 +817,14 @@
   // language
   const root = document.documentElement;
   function setLang(l) {
-    root.lang = l; root.dir = l === 'he' ? 'rtl' : 'ltr';
+    root.lang = l; root.dir = l === 'he' ? 'rtl' : 'ltr'; picker.value = l;
     try { localStorage.setItem('lang', l); } catch (e) {}
     renderVersion();
   }
   let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
   const initial = saved || 'he';
-  document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'he' ? 'en' : 'he'));
+  const picker = document.getElementById('lang');
+  picker.addEventListener('change', () => setLang(picker.value));
 
   // remote: light up the code's digits once, in order
   const keys = [...document.querySelectorAll('.key')];
@@ -847,9 +849,11 @@
   const copyBtn = document.getElementById('copy');
   copyBtn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(code); } catch (e) { return; }
-    const he = copyBtn.querySelector('[lang=he]'), en = copyBtn.querySelector('[lang=en]');
-    he.textContent = 'הועתק'; en.textContent = 'Copied';
-    setTimeout(() => { he.textContent = 'העתקת הקוד'; en.textContent = 'Copy code'; }, 1800);
+    const done = { he: 'הועתק', en: 'Copied', el: 'Αντιγράφηκε', ru: 'Скопировано' };
+    const idle = { he: 'העתקת הקוד', en: 'Copy code', el: 'Αντιγραφή κωδικού', ru: 'Скопировать код' };
+    const set = t => Object.keys(t).forEach(l => { copyBtn.querySelector('[lang=' + l + ']').textContent = t[l]; });
+    set(done);
+    setTimeout(() => set(idle), 1800);
   });
 
   // latest version from GitHub
@@ -857,9 +861,11 @@
   function renderVersion() {
     if (!rel) return;
     const d = new Date(rel.published_at);
-    const he = root.lang === 'he';
-    const date = d.toLocaleDateString(he ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    document.getElementById('ver').textContent = (he ? 'גרסה ' : 'Version ') + rel.version + (he ? ', עודכנה ב-' : ', updated ') + date;
+    const l = root.lang;
+    const locale = { he: 'he-IL', el: 'el-GR', ru: 'ru-RU' }[l] || 'en-GB';
+    const date = d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+    const [v, u] = { he: ['גרסה ', ', עודכנה ב-'], el: ['Έκδοση ', ', ενημερώθηκε στις '], ru: ['Версия ', ', обновлена '] }[l] || ['Version ', ', updated '];
+    document.getElementById('ver').textContent = v + rel.version + u + date;
   }
   fetch('https://api.github.com/repos/ShayTictuk/buffytv-releases/releases/latest')
     .then(r => r.ok ? r.json() : Promise.reject())
