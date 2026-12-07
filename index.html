@@ -390,6 +390,97 @@
     ol.steps::after { transform: none; }
   }
 
+
+  /* ---------- install demo (simulated TV screen recording) ---------- */
+  .demo-sec { padding-bottom: 3rem; }
+  .player { max-width: 960px; margin-inline: auto; }
+  .player .bezel { background: #0A0D0E; border: 1px solid #2E3A3A; border-radius: 20px; padding: 12px;
+    box-shadow: 0 50px 90px -40px rgba(51,195,164,.45); position: relative; }
+  .player .bezel::after { content: ""; display: block; width: 24%; height: 9px; margin: 12px auto -3px; background: #2A3436; border-radius: 0 0 8px 8px; }
+  .stick { position: absolute; bottom: 30px; inset-inline-end: -14px; width: 54px; height: 20px; border-radius: 6px;
+    background: linear-gradient(180deg, #33403F, #1C2425); border: 1px solid #455452; box-shadow: 0 6px 14px rgba(0,0,0,.6); }
+  .stick::before { content: ""; position: absolute; inset-inline-start: 8px; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+  .screen { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #101418; container-type: inline-size;
+    direction: ltr; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #E8EDEC; }
+  .scene { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; padding: 4cqw 5cqw; }
+  .scene.on { opacity: 1; }
+  .f { outline: .35cqw solid #fff; outline-offset: .3cqw; transition: outline-color .2s, transform .15s; }
+  .press { transform: scale(.94); }
+  .bar { height: 1cqw; border-radius: 1cqw; background: rgba(255,255,255,.15); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--teal); border-radius: inherit; }
+  /* store */
+  .s-store { background: linear-gradient(160deg, #1A2130, #10141C); }
+  .search { display: flex; align-items: center; gap: 1.2cqw; width: 50cqw; padding: 1.3cqw 2cqw; border-radius: 4cqw; background: rgba(255,255,255,.1); font-size: 2.2cqw; }
+  .search svg { width: 2.4cqw; height: 2.4cqw; }
+  .caret::after { content: "|"; animation: blink 1s step-end infinite; margin-inline-start: .2cqw; color: var(--teal); }
+  .result { display: flex; gap: 2.5cqw; align-items: center; margin-top: 5cqw; opacity: 0; transform: translateY(2cqw); transition: .4s; }
+  .result.show { opacity: 1; transform: none; }
+  .app-ic { width: 13cqw; height: 13cqw; border-radius: 3cqw; display: grid; place-items: center; flex: none; }
+  .app-ic svg { width: 7cqw; height: 7cqw; }
+  .dl-ic { background: linear-gradient(140deg, #F3A13A, #D7671B); color: #fff; }
+  .result h4 { margin: 0; font-size: 3cqw; font-weight: 600; }
+  .result small { display: block; color: #9AA6B2; font-size: 1.8cqw; margin: .5cqw 0 1.6cqw; }
+  .gbtn { display: inline-flex; align-items: center; gap: 1cqw; padding: 1.1cqw 3cqw; border-radius: 1cqw; background: #2F7DE1; color: #fff; font-size: 2cqw; font-weight: 600; min-width: 18cqw; justify-content: center; }
+  .gbtn.ghost { background: rgba(255,255,255,.12); }
+  .result .bar { width: 30cqw; margin-top: 1.4cqw; opacity: 0; }
+  .result .bar.show { opacity: 1; }
+  /* downloader app */
+  .s-dl { display: grid; grid-template-columns: 20cqw 1fr; gap: 4cqw; padding: 0; background: #15191D; }
+  .side { background: #1E2429; padding: 4cqw 2.5cqw; display: flex; flex-direction: column; gap: 1.2cqw; font-size: 1.8cqw; }
+  .side b { font-size: 2.3cqw; margin-bottom: 1.5cqw; color: #F3A13A; }
+  .side span { padding: .9cqw 1.4cqw; border-radius: .8cqw; color: #A9B3BB; }
+  .side span.cur { background: rgba(243,161,58,.18); color: #fff; }
+  .main { padding: 4cqw 4cqw 0 0; }
+  .main label { display: block; font-size: 1.9cqw; color: #A9B3BB; margin-bottom: 1.2cqw; }
+  .url { display: flex; gap: 1.5cqw; }
+  .url .field { flex: 1; background: #fff; color: #111; border-radius: .8cqw; padding: 1.3cqw 1.8cqw; font-size: 2.8cqw; font-weight: 600; letter-spacing: .2cqw; min-height: 5.6cqw; }
+  .url .gbtn { background: #E8862A; min-width: 10cqw; }
+  .pad { display: grid; grid-template-columns: repeat(3, 7cqw); gap: 1.1cqw; margin-top: 3cqw; }
+  .pad span { height: 5.4cqw; border-radius: .9cqw; background: #2A3137; display: grid; place-items: center; font-size: 2.4cqw; font-weight: 600; }
+  .pad span.z { grid-column: 2; }
+  /* downloading */
+  .s-down { background: #15191D; display: grid; place-content: center; text-align: center; gap: 2cqw; }
+  .s-down h4 { margin: 0; font-size: 3cqw; font-weight: 600; }
+  .s-down p { margin: 0; color: #A9B3BB; font-size: 2cqw; }
+  .s-down .bar { width: 52cqw; height: 1.4cqw; margin-inline: auto; }
+  .s-down .bar i { background: #E8862A; }
+  /* install dialog */
+  .s-inst { background: rgba(8,10,12,.85); display: grid; place-items: center; }
+  .dialog { width: 58cqw; background: #242A30; border-radius: 2cqw; padding: 3.5cqw; box-shadow: 0 3cqw 6cqw rgba(0,0,0,.6); }
+  .dialog .hd { display: flex; align-items: center; gap: 2cqw; font-size: 3cqw; font-weight: 600; }
+  .dialog .hd img { width: 8cqw; height: 8cqw; border-radius: 2cqw; }
+  .dialog p { color: #B9C2C9; font-size: 2.1cqw; margin: 2.5cqw 0 3cqw; min-height: 3cqw; }
+  .dialog .row { display: flex; justify-content: flex-end; gap: 1.5cqw; }
+  .dialog .gbtn { background: transparent; color: #8AB4F8; min-width: 14cqw; }
+  .dialog .spin { display: none; width: 3cqw; height: 3cqw; border: .45cqw solid rgba(255,255,255,.2); border-top-color: var(--teal); border-radius: 50%; animation: spin .8s linear infinite; }
+  .dialog.busy .spin { display: inline-block; } .dialog.busy .row { visibility: hidden; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  /* open */
+  .s-open { padding: 0; background: #000; }
+  .s-open img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); filter: blur(6px); transition: transform 1.2s cubic-bezier(.2,.8,.2,1), filter .8s; }
+  .s-open.on img { transform: none; filter: none; }
+  /* the remote press flash */
+  .rc-flash { position: absolute; inset-inline-end: 2cqw; bottom: 2cqw; display: flex; align-items: center; gap: .8cqw; padding: .8cqw 1.4cqw;
+    background: rgba(0,0,0,.55); border-radius: 3cqw; font-size: 1.6cqw; color: #fff; opacity: 0; transition: opacity .2s; z-index: 5; }
+  .rc-flash.show { opacity: 1; }
+  .rc-flash i { width: 2cqw; height: 2cqw; border-radius: 50%; background: var(--teal); box-shadow: 0 0 1.4cqw var(--teal); }
+  /* controls + chapters */
+  .pctl { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+  .play { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--teal); color: #0E2A24; display: grid; place-items: center; cursor: pointer; transition: transform .2s; }
+  .play:hover { transform: scale(1.08); }
+  .play svg { width: 22px; height: 22px; }
+  .chapters { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; list-style: none; padding: 0; margin: 0; }
+  .chapters button { width: 100%; background: none; border: 0; padding: 0; color: var(--muted); text-align: start; cursor: pointer; font: 600 .95rem/1.25 var(--body); }
+  .chapters .track2 { display: block; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: .55rem; }
+  .chapters .track2 i { display: block; height: 100%; width: 0; background: var(--teal); }
+  .chapters li.cur button { color: var(--text); }
+  .chapters .num { color: var(--teal); margin-inline-end: .3rem; }
+  @media (max-width: 700px) {
+    .chapters { grid-template-columns: repeat(5, 1fr); }
+    .chapters .lbl { display: none; }
+    .stick { display: none; }
+  }
+
   @media (max-width: 900px) {
     .hero .wrap, .install .wrap { grid-template-columns: 1fr; }
     .hero { padding-top: 1.5rem; }
@@ -436,9 +527,10 @@
       </h1>
       <ul class="screens">
         <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span lang="he">טלוויזיה</span><span lang="en">TV</span></li>
-        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span lang="he">טלפון</span><span lang="en">Phone</span></li>
-        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 17h2"/></svg><span lang="he">טאבלט</span><span lang="en">Tablet</span></li>
-        <li style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg><span lang="he">רכב</span><span lang="en">Car</span></li>
+        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="13" height="6" rx="2"/><path d="M16 11h3v2h-3M6 12h.01"/></svg><span lang="he">סטרימר</span><span lang="en">Streamer</span></li>
+        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span lang="he">טלפון</span><span lang="en">Phone</span></li>
+        <li style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 17h2"/></svg><span lang="he">טאבלט</span><span lang="en">Tablet</span></li>
+        <li style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg><span lang="he">רכב</span><span lang="en">Car</span></li>
       </ul>
       <p class="lead">
         <span lang="he">ערוצי ישראל, טלוויזיה מכל העולם ותחנות רדיו בשידור חי. בחינם, בלי הרשמה, ונוח לשלט.</span>
@@ -451,7 +543,7 @@
         </a>
         <a class="btn btn-ghost" href="#install">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>
-          <span lang="he">התקנה בטלוויזיה</span><span lang="en">Install on your TV</span>
+          <span lang="he">התקנה בטלוויזיה או בסטרימר</span><span lang="en">Install on TV or streamer</span>
         </a>
       </div>
       <p class="ver" id="ver" aria-live="polite"></p>
@@ -467,7 +559,7 @@
   <div class="wrap">
     <div class="stat" data-reveal><b><span class="n" data-to="1400">1,400</span>+</b><span lang="he">ערוצים מכל העולם</span><span lang="en">channels worldwide</span></div>
     <div class="stat" data-reveal style="--i:1"><b><span class="n" data-to="24">24</span>/7</b><span lang="he">שידור חי, בלי הפסקה</span><span lang="en">live, around the clock</span></div>
-    <div class="stat" data-reveal style="--i:2"><b><span class="n" data-to="4">4</span></b><span lang="he">מסכים: טלוויזיה, טלפון, טאבלט ורכב</span><span lang="en">screens: TV, phone, tablet and car</span></div>
+    <div class="stat" data-reveal style="--i:2"><b><span class="n" data-to="5">5</span></b><span lang="he">סוגי מכשירים: טלוויזיה, סטרימר, טלפון, טאבלט ורכב</span><span lang="en">device types: TV, streamer, phone, tablet and car</span></div>
     <div class="stat" data-reveal style="--i:3"><b>₪<span class="n" data-to="0">0</span></b><span lang="he">בחינם, בלי הרשמה</span><span lang="en">free, no sign-up</span></div>
   </div>
 </div>
@@ -503,7 +595,7 @@
       <div class="feature" data-reveal style="--i:4">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="4"/><circle cx="12" cy="8" r="2"/><path d="M12 14v.01M10 17h4"/></svg></div>
         <h3><span lang="he">בנוי לשלט</span><span lang="en">Made for the remote</span></h3>
-        <p><span lang="he">ל-Android TV, Google TV ו-Fire TV. עובד גם בטלפון ובטאבלט.</span><span lang="en">For Android TV, Google TV and Fire TV. Works on phones and tablets too.</span></p>
+        <p><span lang="he">לטלוויזיות חכמות ולכל סטרימר אנדרואיד (Android TV, Google TV, Fire TV). עובד גם בטלפון ובטאבלט.</span><span lang="en">For smart TVs and any Android streamer (Android TV, Google TV, Fire TV). Works on phones and tablets too.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:5">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
@@ -560,14 +652,70 @@
   </div>
 </section>
 
+<section class="demo-sec" id="demo">
+  <div class="wrap">
+    <h2 data-reveal><span lang="he">ככה מתקינים, צעד אחר צעד</span><span lang="en">See how to install it</span></h2>
+    <p class="sub" data-reveal style="--i:1"><span lang="he">כך זה נראה על המסך של הטלוויזיה או הסטרימר. אפשר לעצור, ולקפוץ לכל שלב.</span><span lang="en">This is what you'll see on your TV or streamer. Pause any time, or jump to any step.</span></p>
+    <div class="player" data-reveal="zoom" id="player">
+      <div class="bezel">
+        <div class="screen" role="img" aria-label="Simulated install of buffyTV on an Android TV streamer">
+          <div class="scene s-store" data-s="0">
+            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="dq" class="caret"></span></div>
+            <div class="result" id="dres">
+              <div class="app-ic dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
+              <div><h4>Downloader</h4><small>AFTVnews · Free</small><span class="gbtn" id="dbtn">Install</span><div class="bar" id="dbar"><i></i></div></div>
+            </div>
+          </div>
+          <div class="scene s-dl" data-s="1">
+            <div class="side"><b>Downloader</b><span class="cur">Home</span><span>Browser</span><span>Files</span><span>Settings</span></div>
+            <div class="main">
+              <label>Enter a URL or Search Term</label>
+              <div class="url"><div class="field" id="durl"></div><span class="gbtn" id="dgo">Go</span></div>
+              <div class="pad" id="dpad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="z">0</span></div>
+            </div>
+          </div>
+          <div class="scene s-down" data-s="2">
+            <h4>Downloading buffytv.apk</h4>
+            <div class="bar" id="pbar"><i></i></div>
+            <p id="ppct">0%</p>
+          </div>
+          <div class="scene s-inst" data-s="3">
+            <div class="dialog" id="dlg">
+              <div class="hd"><img src="img/icon.png" alt="">buffyTV <span class="spin"></span></div>
+              <p id="dmsg">Do you want to install this app?</p>
+              <div class="row"><span class="gbtn" id="db1">Cancel</span><span class="gbtn" id="db2">Install</span></div>
+            </div>
+          </div>
+          <div class="scene s-open" data-s="4"><img src="img/tv.png" alt="" loading="lazy"></div>
+          <div class="rc-flash" id="rc"><i></i><span>OK</span></div>
+        </div>
+        <span class="stick" aria-hidden="true"></span>
+      </div>
+      <div class="pctl">
+        <button class="play" id="pbtn" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <ol class="chapters" id="chaps">
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">1</span><span class="lbl"><span lang="he">מתקינים Downloader</span><span lang="en">Get Downloader</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">2</span><span class="lbl"><span lang="he">מקלידים 9441406</span><span lang="en">Type 9441406</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">3</span><span class="lbl"><span lang="he">מחכים להורדה</span><span lang="en">Wait for download</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">4</span><span class="lbl"><span lang="he">לוחצים Install</span><span lang="en">Press Install</span></span></button></li>
+          <li><button type="button"><span class="track2"><i></i></span><span class="num">5</span><span class="lbl"><span lang="he">צופים</span><span lang="en">Watch</span></span></button></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="install" id="install">
   <div class="wrap">
     <div>
-      <h2 data-reveal><span lang="he">התקנה בטלוויזיה</span><span lang="en">Install on your TV</span></h2>
-      <p class="sub" data-reveal style="--i:1"><span lang="he">פחות מדקה, עם השלט בלבד.</span><span lang="en">Under a minute, with just the remote.</span></p>
+      <h2 data-reveal><span lang="he">התקנה בטלוויזיה או בסטרימר</span><span lang="en">Install on a TV or streamer</span></h2>
+      <p class="sub" data-reveal style="--i:1"><span lang="he">עובד בכל טלוויזיה חכמה ובכל סטרימר אנדרואיד שמחובר לטלוויזיה. פחות מדקה, עם השלט בלבד.</span><span lang="en">Works on any smart TV and any Android streamer plugged into your TV. Under a minute, with just the remote.</span></p>
       <ol class="steps">
         <li data-reveal style="--i:0"><strong><span lang="he">התקינו את Downloader</span><span lang="en">Install Downloader</span></strong>
-          <span class="d"><span lang="he">חפשו "Downloader" בחנות האפליקציות של הטלוויזיה (Google Play או Amazon Appstore) והתקינו. זו אפליקציה חינמית של AFTVnews.</span><span lang="en">Search for "Downloader" in your TV's app store (Google Play or Amazon Appstore) and install it. It's a free app by AFTVnews.</span></span></li>
+          <span class="d"><span lang="he">חפשו "Downloader" בחנות האפליקציות של הטלוויזיה או הסטרימר (Google Play או Amazon Appstore) והתקינו. זו אפליקציה חינמית של AFTVnews.</span><span lang="en">Search for "Downloader" in your TV or streamer's app store (Google Play or Amazon Appstore) and install it. It's a free app by AFTVnews.</span></span></li>
         <li data-reveal style="--i:1"><strong><span lang="he">הקלידו את הקוד</span><span lang="en">Type the code</span></strong>
           <span class="d"><span lang="he">פתחו את Downloader, הקלידו 9441406 בשורת הכתובת ולחצו Go.</span><span lang="en">Open Downloader, type 9441406 in the address bar and press Go.</span></span></li>
         <li data-reveal style="--i:2"><strong><span lang="he">התקינו את buffyTV</span><span lang="en">Install buffyTV</span></strong>
@@ -833,6 +981,69 @@
       if (e.isIntersecting) { e.target.classList.add('go'); o.unobserve(e.target); }
     }), { threshold: .3, rootMargin: '0px 0px -8% 0px' });
     s.querySelectorAll('[data-safe]').forEach(el => o.observe(el));
+  })();
+
+  // ---------- install demo player ----------
+  (function () {
+    const D = [5200, 6200, 3000, 4800, 3600], START = D.map((_, i) => D.slice(0, i).reduce((a, b) => a + b, 0));
+    const TOTAL = D.reduce((a, b) => a + b, 0) + 1200;
+    const $ = id => document.getElementById(id);
+    const scenes = [...document.querySelectorAll('.screen .scene')];
+    const chaps = [...document.querySelectorAll('#chaps li')];
+    const padKeys = [...document.querySelectorAll('#dpad span')];
+    const all = [$('dbtn'), $('dgo'), $('db1'), $('db2'), ...padKeys];
+    let t = 0, playing = false, last = 0, userPaused = false;
+    const code = '9441406';
+    function focus(el, pressed) { all.forEach(e => e.classList.remove('f', 'press')); if (el) { el.classList.add('f'); if (pressed) el.classList.add('press'); } $('rc').classList.toggle('show', !!pressed); }
+    function render() {
+      let s = START.findLastIndex(x => t >= x); if (s < 0) s = 0;
+      const u = Math.min(t - START[s], D[s]);
+      scenes.forEach((el, i) => el.classList.toggle('on', i === s));
+      chaps.forEach((li, i) => { li.classList.toggle('cur', i === s); li.querySelector('i').style.width = (i < s ? 100 : i > s ? 0 : u / D[s] * 100) + '%'; });
+      if (s === 0) {
+        $('dq').textContent = 'Downloader'.slice(0, Math.floor(u / 140));
+        $('dres').classList.toggle('show', u > 1700);
+        const btn = $('dbtn'), bar = $('dbar');
+        if (u < 2500) { btn.textContent = 'Install'; bar.classList.remove('show'); bar.firstElementChild.style.width = '0'; focus(u > 1900 ? btn : null, u > 2250); }
+        else if (u < 4200) { btn.textContent = 'Installing…'; bar.classList.add('show'); bar.firstElementChild.style.width = Math.min(100, (u - 2500) / 1500 * 100) + '%'; focus(btn); }
+        else { btn.textContent = 'Open'; bar.classList.remove('show'); focus(btn, u > 4700); }
+      } else if (s === 1) {
+        const n = Math.max(0, Math.min(7, Math.floor((u - 500) / 520) + 1));
+        $('durl').textContent = u < 500 ? '' : code.slice(0, n);
+        if (u < 500) focus(null);
+        else if (n < 7 || u < 4300) { const d = code[Math.min(n, 7) - 1]; const k = padKeys.find(x => x.textContent === d); focus(k, ((u - 500) % 520) < 200); }
+        else focus($('dgo'), u > 5400);
+      } else if (s === 2) {
+        focus(null);
+        const p = Math.min(100, Math.round(u / 2600 * 100));
+        $('pbar').firstElementChild.style.width = p + '%'; $('ppct').textContent = p + '%';
+      } else if (s === 3) {
+        const dlg = $('dlg');
+        if (u < 1500) { dlg.classList.remove('busy'); $('dmsg').textContent = 'Do you want to install this app?'; $('db1').textContent = 'Cancel'; $('db2').textContent = 'Install'; focus($('db2'), u > 1150); }
+        else if (u < 2900) { dlg.classList.add('busy'); $('dmsg').textContent = 'Installing…'; focus(null); }
+        else { dlg.classList.remove('busy'); $('dmsg').textContent = 'App installed.'; $('db1').textContent = 'Done'; $('db2').textContent = 'Open'; focus($('db2'), u > 4200); }
+      } else focus(null);
+    }
+    function frame(now) {
+      if (!playing) return;
+      t += now - last; last = now;
+      if (t >= TOTAL) t = 0;
+      render(); requestAnimationFrame(frame);
+    }
+    function setPlaying(p) {
+      playing = p; $('pbtn').querySelector('.i-play').style.display = p ? 'none' : '';
+      $('pbtn').querySelector('.i-pause').style.display = p ? '' : 'none';
+      $('pbtn').setAttribute('aria-label', p ? 'Pause' : 'Play');
+      if (p) { last = performance.now(); requestAnimationFrame(frame); }
+    }
+    $('pbtn').addEventListener('click', () => { userPaused = playing; setPlaying(!playing); });
+    chaps.forEach((li, i) => li.querySelector('button').addEventListener('click', () => { t = START[i]; render(); if (!playing) { userPaused = false; setPlaying(true); } }));
+    render();
+    if (!reduce) new IntersectionObserver(es => {
+      const vis = es[0].isIntersecting;
+      if (vis && !playing && !userPaused) setPlaying(true);
+      if (!vis && playing) setPlaying(false);
+    }, { threshold: .45 }).observe($('player'));
   })();
 
   setLang(initial);
