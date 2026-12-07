@@ -95,6 +95,13 @@
   .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
     background: rgba(51,195,164,.12); color: var(--teal); }
   .ic svg { width: 26px; height: 26px; }
+  .feature-car { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; margin: 0;
+    padding: 1.75rem 2rem; background: linear-gradient(90deg, rgba(51,195,164,.14), rgba(211,154,92,.08)); border: 1px solid rgba(51,195,164,.3); }
+  .feature-car:hover { background: linear-gradient(90deg, rgba(51,195,164,.2), rgba(211,154,92,.12)); }
+  .feature-car .ic { width: 68px; height: 68px; border-radius: 20px; flex: none; }
+  .feature-car .ic svg { width: 36px; height: 36px; }
+  .feature-car h3 { margin-top: 0; font-size: 1.5rem; }
+  .feature-car p { max-width: 70ch; }
   .shot-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; margin-top: 4rem; align-items: end; }
   .shot-row figure { margin: 0; }
   .shot-row img { border-radius: 14px; border: 1px solid var(--line); }
@@ -250,6 +257,7 @@
   @media (max-width: 560px) {
     .features, .shot-row { grid-template-columns: 1fr; }
     .phone { inset-inline-start: -1rem; width: 30%; }
+    .feature-car { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
     section { padding-block: 3.5rem; }
     .remote-screen output { font-size: 2.1rem; }
   }
@@ -332,13 +340,20 @@
       </div>
       <div class="feature" data-reveal style="--i:4">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="4"/><circle cx="12" cy="8" r="2"/><path d="M12 14v.01M10 17h4"/></svg></div>
-        <h3><span lang="he">בכל מסך</span><span lang="en">On every screen</span></h3>
-        <p><span lang="he">נוח לשלט ב-Android TV, Google TV ו-Fire TV. עובד גם בטלפון, בטאבלט ובמסך המולטימדיה ברכב.</span><span lang="en">Remote-friendly on Android TV, Google TV and Fire TV. Also works on phones, tablets and Android car screens.</span></p>
+        <h3><span lang="he">בנוי לשלט</span><span lang="en">Made for the remote</span></h3>
+        <p><span lang="he">ל-Android TV, Google TV ו-Fire TV. עובד גם בטלפון ובטאבלט.</span><span lang="en">For Android TV, Google TV and Fire TV. Works on phones and tablets too.</span></p>
       </div>
       <div class="feature" data-reveal style="--i:5">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
         <h3><span lang="he">מתעדכנת לבד</span><span lang="en">Updates itself</span></h3>
         <p><span lang="he">כשיוצאת גרסה חדשה, האפליקציה מציעה לעדכן. לא צריך להתקין שוב.</span><span lang="en">When a new version is out, the app offers to update. No reinstalling.</span></p>
+      </div>
+      <div class="feature feature-car" data-reveal style="--i:6">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
+        <div>
+          <h3><span lang="he">גם ברכב</span><span lang="en">In the car too</span></h3>
+          <p><span lang="he">מתקינים על מסך המולטימדיה של הרכב (מבוסס אנדרואיד) ומקבלים רדיו וערוצים לכל הדרך. בנסיעה מאזינים, וצופים רק כשהרכב עומד.</span><span lang="en">Install it on your car's Android multimedia screen for radio and channels on every drive. Listen while driving, watch only when parked.</span></p>
+        </div>
       </div>
     </div>
     <div class="shot-row">
