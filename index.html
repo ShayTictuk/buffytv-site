@@ -544,7 +544,7 @@
         <span lang="en">Israeli channels, TV from around the world and live radio. Free, no sign-up, built for the remote.</span><span lang="el">Ισραηλινά κανάλια, τηλεόραση από όλο τον κόσμο και ζωντανό ραδιόφωνο. Δωρεάν, χωρίς εγγραφή, φτιαγμένο για το τηλεχειριστήριο.</span><span lang="ru">Израильские каналы, ТВ со всего мира и радио в прямом эфире. Бесплатно, без регистрации, удобно с пульта.</span>
       </p>
       <div class="ctas">
-        <a class="btn btn-primary" href="https://github.com/buffyTV/buffytv-releases/releases/latest/download/buffytv.apk">
+        <a class="btn btn-primary" href="https://t.buffytv.co/d?from=hero">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span lang="he">הורדה לאנדרואיד</span><span lang="en">Download for Android</span><span lang="el">Λήψη για Android</span><span lang="ru">Скачать для Android</span>
         </a>
@@ -736,7 +736,7 @@
         <h3><span lang="he">בטלפון, בטאבלט או ברכב</span><span lang="en">On a phone, tablet or car screen</span><span lang="el">Σε κινητό, tablet ή οθόνη αυτοκινήτου</span><span lang="ru">На телефоне, планшете или экране автомобиля</span></h3>
         <p><span lang="he">הורידו את הקובץ, פתחו אותו ואשרו התקנה. אם המכשיר שואל, אפשרו לדפדפן להתקין אפליקציות.</span><span lang="en">Download the file, open it and confirm the install. If your device asks, allow your browser to install apps.</span><span lang="el">Κατεβάστε το αρχείο, ανοίξτε το και επιβεβαιώστε την εγκατάσταση. Αν το ζητήσει η συσκευή, επιτρέψτε στον browser να εγκαθιστά εφαρμογές.</span><span lang="ru">Скачайте файл, откройте его и подтвердите установку. Если устройство спросит, разрешите браузеру устанавливать приложения.</span></p>
         <p class="note"><span lang="he">ברכב: מתאים למסכי מולטימדיה מבוססי אנדרואיד. בזמן נסיעה האזינו לרדיו, וצפו בווידאו רק כשהרכב עומד.</span><span lang="en">In the car: works on Android-based multimedia screens. While driving, listen to radio and watch video only when parked.</span><span lang="el">Στο αυτοκίνητο: λειτουργεί σε οθόνες πολυμέσων με Android. Όσο οδηγείτε ακούτε ραδιόφωνο, και βλέπετε βίντεο μόνο όταν είστε σταθμευμένοι.</span><span lang="ru">В машине: работает на мультимедиа на базе Android. В движении — радио, видео — только на стоянке.</span></p>
-        <a class="btn btn-primary" href="https://github.com/buffyTV/buffytv-releases/releases/latest/download/buffytv.apk">
+        <a class="btn btn-primary" href="https://t.buffytv.co/d?from=install">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span lang="he">הורדה לאנדרואיד</span><span lang="en">Download for Android</span><span lang="el">Λήψη για Android</span><span lang="ru">Скачать для Android</span>
         </a>
@@ -1067,6 +1067,22 @@
   })();
 
   setLang(initial);
+</script>
+<script>
+/* Anonymous, cookie-free visit counter for the site owner. No IP or personal data is stored. */
+(function () {
+  var E = 'https://t.buffytv.co/s';
+  function send(o) {
+    o.l = document.documentElement.lang || '';
+    var b = JSON.stringify(o);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(E, new Blob([b], { type: 'text/plain' }))) return; } catch (e) {}
+    try { fetch(E, { method: 'POST', body: b, keepalive: true, mode: 'cors' }); } catch (e) {}
+  }
+  send({ t: 'view', p: location.pathname + location.hash.replace(/^#$/, ''), r: document.referrer });
+  document.querySelectorAll('.chapters li button').forEach(function (btn, i) {
+    btn.addEventListener('click', function () { send({ t: 'step', n: 'step ' + (i + 1) }); });
+  });
+})();
 </script>
 </body>
 </html>
